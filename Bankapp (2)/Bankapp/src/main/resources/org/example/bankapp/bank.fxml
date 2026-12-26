@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<HBox prefHeight="450" prefWidth="650" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="BankController">
+    <VBox prefWidth="220" spacing="10" style="-fx-background-color: #f0f0f0;">
+        <padding><Insets bottom="15" left="15" right="15" top="15" /></padding>
+
+        <Label style="-fx-font-size: 18px; -fx-font-weight: bold;" text="🏦 سیستم بانکی" textFill="#562020" />
+
+        <Separator />
+
+        <Label text="افتتاح حساب جدید:" />
+
+        <TextField fx:id="tfName" promptText="نام صاحب حساب" />
+        <TextField fx:id="tfInit" promptText="موجودی اولیه" />
+
+        <Button maxWidth="Infinity" onAction="#onCreateAccount" text="ساخت حساب">
+         <VBox.margin>
+            <Insets />
+         </VBox.margin></Button>
+
+        <Separator />
+
+        <Label text="لیست حساب‌ها:" />
+
+        <ListView fx:id="listAccounts" VBox.vgrow="ALWAYS" />
+
+    </VBox>
+
+    <VBox spacing="12" HBox.hgrow="ALWAYS">
+        <padding><Insets bottom="15" left="15" right="15" top="15" /></padding>
+
+        <Label fx:id="lblOwner" style="-fx-font-size: 14px;" text="صاحب حساب: ---" textFill="#217ca9" />
+
+        <Label fx:id="lblBalance" style="-fx-font-size: 16px; -fx-font-weight: bold;" text="موجودی: ---" textFill="#42cc69" />
+
+        <Separator />
+
+        <Label text="عملیات:" />
+
+        <TextField fx:id="tfAmount" promptText="مبلغ (تومان)" />
+
+        <!-- دکمه‌های عملیاتی -->
+        <HBox spacing="10">
+            <Button onAction="#onDeposit" prefWidth="100" style="-fx-background-color: #3cdc7c ; -fx-text-fill: black;" text="واریز" textFill="#3cdc7c" />
+            <Button onAction="#onWithdraw" prefWidth="100" text="برداشت" textFill="#1b1919" />
+            <Button onAction="#onDelete" prefWidth="100" style="-fx-background-color: #e74c3c; -fx-text-fill: white;" text="حذف حساب" textFill="#e4e2e2" />
+        </HBox>
+
+        <!-- پیام نتیجه عملیات -->
+        <Label fx:id="lblMessage" text="" />
+
+        <Separator />
+
+        <Label text="تاریخچه تراکنش‌ها:" />
+
+        <!-- تاریخچه — VBox.vgrow یعنی ارتفاع باقیمانده رو پر کن -->
+        <ListView fx:id="listHistory" VBox.vgrow="ALWAYS" />
+
+    </VBox>
+
+</HBox>
